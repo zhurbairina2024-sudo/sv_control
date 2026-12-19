@@ -79,6 +79,18 @@ export function createApp() {
     res.json({ agents: db.effectiveAgents().map((name) => ({ name })) });
   }));
 
+  // Исходные ФИО из 1С (до объединения) — для настройки «Объединение ТП».
+  app.get('/api/agents/raw', wrap(async (req, res) => {
+    const rows = db.all(`
+      SELECT name FROM (
+        SELECT agent_raw AS name FROM sales
+        UNION SELECT agent_raw AS name FROM debt
+        UNION SELECT agent_raw AS name FROM plans
+        UNION SELECT agent_name AS name FROM agent_group_members
+      ) ORDER BY name COLLATE NOCASE`);
+    res.json({ agents: rows.map((r) => r.name).filter(Boolean) });
+  }));
+
   // ------------------------------------------------------------- импорт Excel
   for (const kind of ['sales', 'debt', 'plans']) {
     app.post(`/api/import/${kind}`, upload.single('file'), wrap(async (req, res) => {
