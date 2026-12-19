@@ -751,7 +751,7 @@ export function reportMonthComparison(period) {
     growthPct: a.prevFact.total > 0 ? round2(((a.fact.total - a.prevFact.total) / a.prevFact.total) * 100) : null,
     curWeight: a.fact.weight, prevWeight: a.prevFact.weight,
   }));
-  return { period: P, months: monthRows, agents };
+  return { period: P, rows: monthRows, months: monthRows, agents };
 }
 
 function monthLabel(p) {
@@ -771,7 +771,7 @@ export function getAgentCard(name, period) {
     SELECT agent_raw AS raw_agent, COUNT(*) AS rows, MIN(date) AS min_date, MAX(date) AS max_date,
       SUM(sales - returns) AS net
     FROM sales WHERE COALESCE(agent_key, '') IN (SELECT agent_key FROM agent_map WHERE effective = ?) OR agent_key = ?
-    GROUP BY 1 ORDER BY net DESC`, [eff, dbKeyFor(eff), eff]);
+    GROUP BY 1 ORDER BY net DESC`, [eff, dbKeyFor(eff)]);
   const debtByClient = db.all(`
     SELECT d.client_key, COALESCE(c.name, MAX(d.client_raw)) AS client, COALESCE(m.effective, d.agent_raw) AS agent,
       COUNT(*) AS invoices, SUM(d.amount) AS amount, SUM(d.paid) AS paid, SUM(d.debt) AS debt,
