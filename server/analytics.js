@@ -539,7 +539,7 @@ export function getWeekly(period) {
   const P = resolvePeriod(period);
   if (!P.hasSales) return { period: P, weeks: [] };
   let start = P.start;
-  let end = P.winEnd;
+  let end = P.end;
   if (String(period) === 'all') {
     const minStart = addDays(P.dataMax, -7 * 11 + 1);
     start = P.dataMin && P.dataMin > minStart ? P.dataMin : minStart;
