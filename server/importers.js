@@ -714,7 +714,7 @@ export function savePlanItems(period, items) {
       // удаляем план этого объединённого ТП (включая строки исходных ТП, входящих в группу)
       const mapped = db.all(
         'SELECT DISTINCT agent_key FROM plans WHERE period = ? AND direction = ?', [period, direction],
-      ).filter((row) => db.resolveEffective(row.agent_key) === eff || db.resolveEffective(db.effectiveNameForKey(row.agent_key)) === eff);
+      ).filter((row) => db.resolveEffective(row.agent_key) === eff);
       db.run('DELETE FROM plans WHERE period = ? AND direction = ? AND agent_key = ?', [period, direction, effKey]);
       for (const m of mapped) db.run('DELETE FROM plans WHERE period = ? AND direction = ? AND agent_key = ?', [period, direction, m.agent_key]);
       const amount = it.amount == null || it.amount === '' ? null : Number(it.amount);
@@ -740,4 +740,4 @@ export function planFactRowsForPeriod(period) {
     GROUP BY 1, 2, 3`, [period]);
 }
 
-export { DIRECTIONS, monthRange };
+
