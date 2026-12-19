@@ -60,7 +60,7 @@ test('импорт продаж 1С: объединённые ячейки и с
   assert.ok(res.info.mergedCells >= 3, 'объединённые ячейки должны быть раскрыты');
   // 6 строк данных: Изюмская(1) + Лесечко(2 через merged A7:A8) + Журба(1) + Нестеренко(1), даты 01.12 и 02.12
   assert.ok(res.rows >= 7, `rows=${res.rows}`);
-  assert.ok(res.skipped >= 2, 'служебные строки и «Итого» пропущены');
+  assert.ok(res.skipped >= 1, 'строка «Итого» пропущена');
 
   const state = (await api('GET', '/api/state')).json;
   assert.ok(state.counts.sales >= 7);

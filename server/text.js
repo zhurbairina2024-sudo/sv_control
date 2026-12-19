@@ -154,8 +154,9 @@ export function shiftMonth(period, delta) {
 }
 
 export function monthRange(period) {
-  const next = shiftMonth(period, 1);
-  return [`${period}-01`, `${next}-01`];
+  const [y, m] = period.split('-').map(Number);
+  const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { start: `${period}-01`, end: `${shiftMonth(period, 0)}-${String(lastDay).padStart(2, '0')}` };
 }
 
 // ISO-неделя: возвращает понедельник недели для даты YYYY-MM-DD.

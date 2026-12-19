@@ -174,8 +174,12 @@ export function insert(sql, params = []) {
   return row ? row.id : null;
 }
 
+let txDepth = 0;
+
 export function tx(fn) {
+  if (txDepth > 0) return fn();
   db.run('BEGIN');
+  txDepth++;
   try {
     const res = fn();
     db.run('COMMIT');
@@ -187,23 +191,28 @@ export function tx(fn) {
       /* ignore */
     }
     throw e;
+  } finally {
+    txDepth--;
   }
 }
 
-// Массовая вставка одного подготовленного запроса (внутри транзакции).
+// Массовая вставка одного подготовленного запроса (своя транзакция, если не внутри tx()).
 export function bulkInsert(sql, rowsParams) {
   if (!rowsParams.length) return 0;
   const stmt = db.prepare(sql);
-  db.run('BEGIN');
+  const own = txDepth === 0;
+  if (own) db.run('BEGIN');
   try {
     for (const params of rowsParams) stmt.run(params);
-    db.run('COMMIT');
+    if (own) db.run('COMMIT');
     return rowsParams.length;
   } catch (e) {
-    try {
-      db.run('ROLLBACK');
-    } catch {
-      /* ignore */
+    if (own) {
+      try {
+        db.run('ROLLBACK');
+      } catch {
+        /* ignore */
+      }
     }
     throw e;
   } finally {
