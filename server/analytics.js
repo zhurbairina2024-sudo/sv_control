@@ -512,7 +512,7 @@ function weeklySeries(start, end) {
     byWeek.set(ws, {
       weekStart: ws, weekEnd: we,
       label: `${dateToRu(from)} – ${dateToRu(to)}`,
-      net: 0, sales: 0, returns: 0, weight: 0, arai: 0, cheese: 0, fish: 0, other: 0, isPartial: from !== ws || to !== we,
+      net: 0, total: 0, sales: 0, returns: 0, weight: 0, arai: 0, cheese: 0, fish: 0, other: 0, isPartial: from !== ws || to !== we,
     });
   }
   for (const r of rows) {
@@ -523,14 +523,14 @@ function weeklySeries(start, end) {
     const returns = r.returns || 0;
     const net = sales - returns;
     w.sales += sales; w.returns += returns; w.weight += r.weight || 0;
-    w.net += net;
+    w.net += net; w.total += net;
     if (r.direction === 'arai') { w.arai += r.weight || 0; }
     else if (r.direction === 'cheese') w.cheese += net;
     else if (r.direction === 'fish') w.fish += net;
     else w.other += net;
   }
   return [...byWeek.values()].map((w) => ({
-    ...w, net: round2(w.net), sales: round2(w.sales), returns: round2(w.returns),
+    ...w, net: round2(w.net), total: round2(w.total), sales: round2(w.sales), returns: round2(w.returns),
     weight: round2(w.weight), arai: round2(w.arai), cheese: round2(w.cheese), fish: round2(w.fish), other: round2(w.other),
   }));
 }
