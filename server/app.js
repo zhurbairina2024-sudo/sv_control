@@ -213,7 +213,7 @@ export function createApp() {
     'sales-client': (p) => an.reportSalesByClient(p, { agent: null }),
     'sales-product': (p) => an.reportSalesByProduct(p, { direction: null }),
     'plan-fact': (p) => an.reportPlanFact(p),
-    'weekly': (p) => ({ period: p, rows: an.getWeekly(p) }),
+    'weekly': (p) => { const w = an.getWeekly(p); return { period: w.period, rows: w }; },
     'months': (p) => an.reportMonthComparison(p),
     'lost-clients': (p) => an.reportLostClients(p),
     'declining-clients': (p) => an.reportDecliningClients(p),
@@ -266,7 +266,7 @@ export function createApp() {
     const clash = cleanMembers.filter((m) => used.has(normKey(m)));
     if (clash.length) throw new Error(`Эти ТП уже входят в другое объединение: ${clash.join(', ')}`);
     db.saveGroup(id, cleanText(name), cleanMembers);
-    res.json({ ok: true, groups: db.listGroups() });
+    res.json({ ok: true, id, groups: db.listGroups() });
   }));
 
   app.delete('/api/groups/:id', wrap(async (req, res) => {

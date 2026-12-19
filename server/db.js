@@ -250,18 +250,19 @@ export function saveGroup(id, name, members) {
   const cleanMembers = [...new Set((members || []).map(cleanText).filter(Boolean))];
   if (!cleanName) throw new Error('Укажите название объединённого ТП.');
   if (cleanMembers.length < 2) throw new Error('Для объединения нужно минимум два исходных ТП.');
+  let gid = id;
   if (id) {
     run('UPDATE agent_groups SET name = ? WHERE id = ?', [cleanName, id]);
     run('DELETE FROM agent_group_members WHERE group_id = ?', [id]);
     for (const m of cleanMembers) run('INSERT INTO agent_group_members (group_id, agent_name) VALUES (?, ?)', [id, m]);
   } else {
-    const gid = insert('INSERT INTO agent_groups (name) VALUES (?)', [cleanName]);
+    gid = insert('INSERT INTO agent_groups (name) VALUES (?)', [cleanName]);
     for (const m of cleanMembers) run('INSERT INTO agent_group_members (group_id, agent_name) VALUES (?, ?)', [gid, m]);
   }
   rebuildAgentMap();
   recalcDirections();
   persistNow();
-  return listGroups();
+  return gid;
 }
 
 export function deleteGroup(id) {
