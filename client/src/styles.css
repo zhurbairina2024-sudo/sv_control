@@ -502,3 +502,20 @@ select { padding-right: 26px; }
   .stat-value { font-size: 20px; }
   .page-header h1 { font-size: 19px; }
 }
+
+/* ---------------------------------------------------------------- чипы, карточки планов, мелкие поля */
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04); margin-bottom: 16px; }
+.card .table-toolbar { padding: 14px 16px 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.table-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; cursor: pointer; user-select: none; background: #fff; color: var(--text); }
+.chip input { accent-color: var(--navy-700); margin: 0; }
+.chip:hover { border-color: var(--navy-300); }
+.chip-active { background: var(--navy-50); border-color: var(--navy-500); color: var(--navy-800); font-weight: 600; }
+.input-sm { padding: 5px 8px; font-size: 13px; }
+.num-input { width: 112px; text-align: right; }
+.kv-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid #edf1f6; font-size: 13px; }
+.kv-row:last-child { border-bottom: none; }
+.kv-key { color: var(--text-soft); }
+.kv-val { font-weight: 600; text-align: right; }
