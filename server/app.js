@@ -76,7 +76,7 @@ export function createApp() {
   }));
 
   app.get('/api/agents', wrap(async (req, res) => {
-    res.json({ agents: db.effectiveAgents() });
+    res.json({ agents: db.effectiveAgents().map((name) => ({ name })) });
   }));
 
   // ------------------------------------------------------------- импорт Excel
