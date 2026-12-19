@@ -75,7 +75,7 @@ export default function Reports() {
           align: 'right',
           render: (r) => {
             if (r.growthPct === null || r.growthPct === undefined) return '—';
-            return <span={undefined} className={r.growthPct >= 0 ? 'text-good' : 'text-bad'}>{fmtPct(r.growthPct)}</span>;
+            return <span className={r.growthPct >= 0 ? 'text-good' : 'text-bad'}>{fmtPct(r.growthPct)}</span>;
           },
         },
       ];
