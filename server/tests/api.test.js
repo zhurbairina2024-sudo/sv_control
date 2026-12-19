@@ -33,7 +33,7 @@ test.before(async () => {
   await initDb({ file: path.join(tmpDir, 'test.sqlite'), persist: false });
   const app = createApp();
   server = await new Promise((resolve) => {
-    const s = app.listen(0, '127.0.0.1', () => resolve(s));
+    const s = app.listen(0, '0.0.0.0', () => resolve(s));
   });
   base = `http://127.0.0.1:${server.address().port}`;
 });
